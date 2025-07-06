@@ -36,71 +36,68 @@ GateWayChain allows your Aurora OS (or Sailfish OS-compatible) device to functio
 |  Aurora OS Runtime        |
 +----------------------------+
 
-📦 Installation
+# GateWayChain for Aurora OS
 
+GateWayChain is a native Qt/QML app for **Aurora OS (Sailfish fork)** that acts as a REChain node interface.  
+It integrates with Matrix via `libQuotient` for decentralized message transport and supports embedded SQLite for local state.  
+The app is designed to run smoothly on mobile devices with minimal resources.
+
+## ✨ Features
+
+- Native AuroraOS (QML) interface
+- Encrypted Matrix client for REChain gossip layer
+- SQLite state persistence
+- RPM packaging for ARM devices
+- Full support for offline-first node participation
+- Built-in developer diagnostics (console, logs, tracing)
+
+## 📁 Repo Structure
+
+| Folder          | Purpose |
+|-----------------|---------|
+| `src/`          | C++ logic & core REChain integration |
+| `qml/`          | QML UI components |
+| `translations/` | Localized `.ts` files |
+| `rpm/`          | Sailfish/AuroraOS RPM packaging |
+| `scripts/`      | Build & release helpers |
+| `.github/`      | CI workflow for build & test |
+
+## 🛠️ Build Quickstart
+
+```bash
 git clone https://github.com/sorydima/GateWayChainForAuroraOS.git
 cd GateWayChainForAuroraOS
-qmake && make
+mkdir build && cd build
+cmake .. -DCMAKE_BUILD_TYPE=Release
+make -j$(nproc)
 ./GateWayChain
+```
 
-Aurora OS SDK required
+For RPM builds, use `mb2` inside Sailfish SDK (see `BUILD_GUIDE.md`).
 
-Qt 5.x / QML environment
+## 🧑‍💻 Dev Tips
 
-REChain credentials recommended
+- Follow `DEVELOPER_GUIDE.md` for style, tests, and commit structure
+- CI/CD pipeline defined in `.github/workflows/ci.yml`
+- Run unit tests with `ctest`
+- Localize using `lupdate`, `linguist`, and `lrelease`
 
-🧩 Module Breakdown
+## 📦 Release Flow
 
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
-Module | Purpose
--- | --
-MatrixBridge | Handles Matrix protocol events
-NodeManager | Peer discovery & status sync
-ChainGateway | Networking and encryption layer
-UI/QML | Native interface for Aurora OS
+1. Merge all PRs to `main`
+2. Bump version in `.pro` and `spec`
+3. Tag with `vX.Y.Z`, run release script
+4. Upload RPM/AppImage/Flatpak to GitHub
 
-</body></html><!--EndFragment-->
-</body>
-</html>
+See `RELEASE.md` for details.
 
-🛡 Security
-All communication is E2E encrypted via Matrix
+## 📚 Docs
 
-Local data stored with optional encryption layer (coming soon)
+- `BUILD_GUIDE.md` — compilation & install
+- `DEPLOYMENT.md` — on-device setup
+- `GOVERNANCE.md` — decision-making
+- `ARCHITECTURE.md` — system layout
+- `DEVELOPER_GUIDE.md` — contributing tips
 
-Supports secure key sync with REChain identity provider
-
-🗺 Roadmap
-
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
-Version | Features
--- | --
-1.0.0 | Initial Aurora OS release with Matrix sync
-1.1.0 | Token-based auth, encrypted local cache
-2.0.0 | Plugin system, offline-first support
-
-</body></html><!--EndFragment-->
-</body>
-</html>
-
-❓ FAQ
-Q: Can I use this on Android or Linux?
-A: Not officially. It’s optimized and tested for Aurora OS (and compatible devices).
-
-Q: Does it require root access?
-A: No, standard app permissions are sufficient.
-
-Q: Is it open-source?
-A: Yes, licensed under MIT.
-
-📬 Contact & Support
-GitHub Issues: [Open an issue](https://github.com/sorydima/GateWayChainForAuroraOS/issues)
-
-Email: support@rechain.network
-
-License: MIT
-Maintainer: [sorydima](https://github.com/sorydima)
+---
+Maintained by [@sorydima](https://github.com/sorydima) · Last updated: 2025-07-06
